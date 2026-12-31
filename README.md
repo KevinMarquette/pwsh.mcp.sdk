@@ -50,11 +50,11 @@ Pass `-HttpPort` to run as an HTTP listener at `http://localhost:<port>/mcp/` us
 
 ## `mcp.json` examples
 
-The following examples wire the bundled [Examples/reference-server](Examples/reference-server) into an MCP client. Adjust the absolute paths to match where you cloned the repo.
+The following examples wire the bundled [Examples/reference-server](Examples/reference-server) into an MCP client.
 
 ### Stdio client config
 
-The client launches `pwsh` and speaks JSON-RPC over stdin/stdout:
+Open the repository root as your workspace in [VS Code](.vscode/mcp.json) or [Kiro](.kiro/settings/mcp.json). The client launches `pwsh` from that directory and speaks JSON-RPC over stdin/stdout. If your client starts in a different directory, use absolute paths for both the script and the reference server.
 
 ```json
 {
@@ -62,11 +62,11 @@ The client launches `pwsh` and speaks JSON-RPC over stdin/stdout:
     "incident-tracker-stdio": {
       "command": "pwsh",
       "args": [
-        "-NoProfile", 
+        "-NoProfile",
         "-NoLogo",
-        "-Command",
-        "E:\\AI\\pwsh.mcp.sdk\\MCP.SDK\\start.ps1",
-        "E:\\AI\\pwsh.mcp.sdk\\Examples\\reference-server"
+        "-File",
+        "./MCP.SDK/Start.ps1",
+        "./Examples/reference-server"
       ]
     }
   }
