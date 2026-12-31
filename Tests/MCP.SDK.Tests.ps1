@@ -7,6 +7,27 @@ BeforeAll {
 
 Describe 'MCP.SDK Module Tests' -Tag 'Module' {
 
+    Context 'Client configuration' {
+        It 'should launch the reference server from the workspace root with <Client>' -TestCases @(
+            @{ Client = 'VS Code'; Config = '.vscode/mcp.json'; Section = 'servers' }
+            @{ Client = 'Kiro'; Config = '.kiro/settings/mcp.json'; Section = 'mcpServers' }
+        ) {
+            param($Client, $Config, $Section)
+
+            $settings = Get-Content -LiteralPath (Join-Path $ModuleRoot $Config) -Raw | ConvertFrom-Json
+            $server = $settings.$Section.'incident-response'
+            $arguments = $server.args
+
+            $arguments[-3] | Should -Be '-File'
+            [IO.Path]::IsPathRooted($arguments[-2]) | Should -BeFalse
+            [IO.Path]::IsPathRooted($arguments[-1]) | Should -BeFalse
+            (Get-Item -LiteralPath (Join-Path $ModuleRoot $arguments[-2])).FullName |
+                Should -BeExactly (Join-Path $SourcePath 'Start.ps1')
+            (Get-Item -LiteralPath (Join-Path $ModuleRoot $arguments[-1])).FullName |
+                Should -BeExactly (Join-Path $ModuleRoot 'Examples/reference-server')
+        }
+    }
+
     Context 'Test Coverage' {
 
         It 'should have a test file for every Private function' {

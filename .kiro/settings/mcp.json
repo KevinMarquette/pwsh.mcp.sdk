@@ -4,9 +4,11 @@
 			"type": "stdio",
 			"command": "pwsh",
 			"args": [
-				"-Command",
-				"E:\\AI\\pwsh.mcp.sdk\\MCP.SDK\\start.ps1",
-				"E:\\AI\\pwsh.mcp.sdk\\Examples\\reference-server"
+				"-NoProfile",
+				"-NoLogo",
+				"-File",
+				"./MCP.SDK/Start.ps1",
+				"./Examples/reference-server"
 			]
 		}
   }
